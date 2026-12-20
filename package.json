@@ -1,0 +1,22 @@
+{
+  "name": "primus-task-trace",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test.mjs"
+  },
+  "dependencies": {
+    "@primuslabs/network-js-sdk": "0.1.13",
+    "@ethersproject/abi": "5.8.0",
+    "ethers": "5.7.2",
+    "tslib": "2.8.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

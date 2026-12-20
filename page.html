@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://mainnet.base.org https://sepolia.base.org; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Task Trace · Primus network tools</title>
+<meta name="description" content="Trace a public transaction from its event block to the latest observed state on Base.">
+<style>/*STYLE*/</style></head>
+<body><header><div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12h5l3-8 5 16 3-8h6"/></svg>Task Trace<small>network tools</small></div>
+<nav><a href="https://github.com/primus-labs/network-contracts/blob/5fa225b1b959378424d19c9608a302183e1f5e66/src/Task.sol">Task contract ↗</a><a href="https://github.com/zakazaka95/primus-task-trace">GitHub ↗</a></nav></header>
+<main><div class="intro"><div><div class="kicker">Primus &nbsp;/&nbsp; Task explorer</div><h1>Follow a Primus task.</h1><p>Trace a public transaction from its event block to the latest observed state on Base.</p></div><span class="chip">Read only</span></div>
+<noscript>Enable JavaScript to use this workspace.</noscript>
+<section class="card stack">
+<div class="query"><label>Network<select id="network"><option value="8453">Base</option><option value="84532">Base Sepolia</option></select></label>
+<label>Public transaction hash<input class="mono" spellcheck="false" autocapitalize="none" autocomplete="off" id="tx" placeholder="0x…" maxlength="68"></label>
+<button class="primary" id="go">Trace live →</button></div>
+<div class="line"><p class="small">Live lookup sends the public hash and task ID to the selected Base RPC. No wallet connection.</p><button id="reset">Replay sample</button></div>
+<p id="busy" role="status" hidden></p><p id="error" role="alert"></p>
+<label id="chooser" hidden>Event in this transaction<select id="which"></select></label>
+</section>
+<section id="result" class="stack gap">
+<div class="line"><span class="chip" id="mode"></span><a id="explorer" href="#" rel="noreferrer">View transaction ↗</a></div>
+<div class="grid"><div class="card stack"><div class="line"><h2>Task timeline</h2><span class="kicker" id="interval"></span></div>
+<div id="flow"></div>
+<div class="line split"><span class="small">Task ID</span><button id="export">Export trace ↓</button></div><code id="ident"></code></div>
+<aside class="card stack" aria-live="polite"><div class="kicker" id="label"></div><div class="gauge"><div id="ratio"></div></div>
+<h2 id="headline"></h2><p id="detail"></p><div class="line split"><span class="small">Contract timeout</span><code id="timeout"></code></div></aside>
+</div>
+<p class="note" id="scope"></p></section>
+</main><footer><span>Independent community tool by zakazaka95. Base reads run on demand. The built-in two-block replay works offline.</span><a href="./Task-Trace-Builder.pdf">Project brief ↓</a></footer>
+<!--APP--></body></html>
